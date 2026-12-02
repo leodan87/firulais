@@ -44,7 +44,7 @@ export default {
    if(!data||typeof data.message!=="string"||!data.message.trim()||data.message.length>300)return json({error:"Mensaje inválido"},400);
    const history=Array.isArray(data.history)?data.history.slice(-6):[];
    const messages=history.filter(m=>m&&["user","assistant"].includes(m.role)&&typeof m.content==="string").map(m=>({role:m.role,content:m.content.slice(0,400)}));
-   const result=await env.AI.run("@cf/meta/llama-3.1-8b-instruct",{messages:[{role:"system",content:PROMPT},...messages,{role:"user",content:data.message.trim()}],max_tokens:150,temperature:0.7});
+   const result=await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast",{messages:[{role:"system",content:PROMPT},...messages,{role:"user",content:data.message.trim()}],max_tokens:150,temperature:0.7});
    const reply=typeof result?.response==="string"?result.response.trim():"";
    if(!reply)return json({error:"No hay respuesta"},502);
    return json({reply:reply.slice(0,700)});
